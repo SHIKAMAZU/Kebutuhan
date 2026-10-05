@@ -18,6 +18,13 @@
 .main-icon{font-size:52px;display:inline-grid;place-items:center;width:84px;height:84px;margin-bottom:14px;background:#F5EDD8;border:1.5px solid #2E2A24;border-radius:14px;box-shadow:3px 4px 0 #2E2A24}
 /* marker highlight ala gambar */
 .main-title{font-family:var(--disp);font-size:36px;font-weight:800;letter-spacing:-.5px;margin-bottom:6px;color:var(--txt);display:inline-block;padding:0 10px;background:linear-gradient(transparent 52%, #E8C86A 52%, #E8C86A 94%, transparent 94%)}
+.mode-badge{display:flex;flex-direction:column;align-items:center;gap:4px;margin:8px auto 4px}
+.mode-label{display:inline-block;font-size:12px;font-weight:800;letter-spacing:1.5px;padding:6px 14px;border-radius:99px;border:1.5px solid #2E2A24}
+.mode-failure .mode-label{background:#A93226;color:#F5EDD8;box-shadow:2px 3px 0 #2E2A24}
+.mode-volume .mode-label{background:#2E5FA3;color:#F5EDD8;box-shadow:2px 3px 0 #2E2A24}
+.mode-half .mode-label{background:#E8C86A;color:#2E2A24;box-shadow:2px 3px 0 #2E2A24}
+.mode-rest .mode-label{background:#D8CCAF;color:var(--muted);box-shadow:2px 3px 0 #2E2A24}
+.mode-desc{font-size:12.5px;color:var(--muted);font-weight:600}
 .main-desc{color:var(--muted);font-size:13.5px;margin-bottom:20px}
 /* numbering 01 02 otomatis via CSS counter — tanpa ubah JS */
 .workout-list{margin:18px 0 8px;text-align:left;display:flex;flex-direction:column;gap:14px;counter-reset:task}

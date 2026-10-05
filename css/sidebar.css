@@ -12,5 +12,15 @@
 .day:hover{background:#D8CCAF;color:var(--txt);border-color:var(--line-soft)}
 .day.active{background:var(--lime);color:#F5EDD8;border-color:var(--lime-2);font-weight:800}
 .day.active::before{background:rgba(0,0,0,.18);border-color:rgba(0,0,0,.2)}
+.day-txt{flex:1;min-width:0}
+.day-tag{display:block;font-size:9px;font-weight:800;letter-spacing:1px;opacity:.75;margin-top:2px}
+.day-tag.failure{color:#A93226}
+.day.active .day-tag.failure{color:#FFD9D2}
+.day-tag.volume{color:#2E5FA3}
+.day.active .day-tag.volume{color:#D6E6FF}
+.day-tag.half{color:#8a6d1c}
+.day.active .day-tag.half{color:#FFF3C4}
+.day-tag.rest{color:var(--muted-2)}
+.day.active .day-tag.rest{color:#F5EDD8}
 .day .ripple{position:absolute;border-radius:50%;background:rgba(169,50,38,.25);transform:scale(0);animation:rippleAnim .6s ease-out;pointer-events:none}
 @keyframes rippleAnim{to{transform:scale(4);opacity:0}}

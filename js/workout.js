@@ -45,16 +45,32 @@ function renderChecklistHTML(dayName) {
     `;
 }
 
+function renderModeBadge(dayName) {
+    const data = AURA.workoutData[dayName];
+    if (!data || !data.mode) return '';
+    const mode = data.mode;
+    const label = data.modeLabel || mode.toUpperCase();
+    const desc = data.modeDesc || '';
+    return `
+        <div class="mode-badge mode-${mode}">
+            <span class="mode-label">${label}</span>
+            ${desc ? `<span class="mode-desc">${desc}</span>` : ''}
+        </div>
+    `;
+}
+
 function renderDay(dayName) {
     const mainInner = AURA.els.mainInner;
     const data = AURA.workoutData[dayName];
     if (!AURA.openCats) AURA.openCats = new Set();
+    const modeBadgeHTML = renderModeBadge(dayName);
     let workoutHTML = '';
 
     if (!data || data.items === null) {
         workoutHTML = `
             <span class="main-icon">${data ? data.icon : '😴'}</span>
             <div class="main-title">${dayName}</div>
+            ${modeBadgeHTML}
             <div class="rest-box">
                 <span class="rest-icon">🛌</span>
                 <span class="rest-text">Hari Istirahat</span>
@@ -180,6 +196,7 @@ function renderDay(dayName) {
         workoutHTML = `
             <span class="main-icon">${data.icon}</span>
             <div class="main-title">${dayName}</div>
+            ${modeBadgeHTML}
             <div class="workout-list">${list}</div>
         `;
     }

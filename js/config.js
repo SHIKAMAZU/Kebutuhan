@@ -20,13 +20,13 @@ function auraBuildItems(names) {
 }
 
 AURA.workoutData = {
-    'Senin': { icon: '🏋️', items: auraBuildItems(['Chest', 'Shoulders', 'Arms']) },
-    'Selasa': { icon: '🤸', items: auraBuildItems(['Back', 'Biceps', 'Abs']) },
-    'Rabu': { icon: '💪', items: auraBuildItems(['Triceps', 'Arms']) },
-    'Kamis': { icon: '😴', items: null },
-    'Jumat': { icon: '🏋️', items: auraBuildItems(['Chest', 'Shoulders', 'Triceps']) },
-    'Sabtu': { icon: '🤸', items: auraBuildItems(['Back', 'Biceps', 'Arms']) },
-    'Minggu': { icon: '😴', items: null }
+    'Senin': { icon: '🏋️', mode: 'failure', modeLabel: 'FAILURE', modeDesc: 'Gas sampai failure (0 RIR) — hari Push utama', items: auraBuildItems(['Chest', 'Shoulders', 'Arms']) },
+    'Selasa': { icon: '🤸', mode: 'failure', modeLabel: 'FAILURE', modeDesc: 'Gas sampai failure (0 RIR) — hari Pull utama', items: auraBuildItems(['Back', 'Biceps', 'Abs']) },
+    'Rabu': { icon: '💪', mode: 'volume', modeLabel: 'VOLUME', modeDesc: 'Pump ringan aja, sisa 2 reps — jangan failure', items: auraBuildItems(['Triceps', 'Arms']) },
+    'Kamis': { icon: '😴', mode: 'rest', modeLabel: 'REST', modeDesc: 'Hari istirahat full', items: null },
+    'Jumat': { icon: '🏋️', mode: 'volume', modeLabel: 'VOLUME', modeDesc: 'Volume kedua, sisa 1-2 reps — jangan failure', items: auraBuildItems(['Chest', 'Shoulders', 'Triceps']) },
+    'Sabtu': { icon: '🤸', mode: 'half', modeLabel: 'HALF FAILURE', modeDesc: 'Cuma set terakhir tiap gerakan yang failure, fokus Arms/Biceps', items: auraBuildItems(['Back', 'Biceps', 'Arms']) },
+    'Minggu': { icon: '😴', mode: 'rest', modeLabel: 'REST', modeDesc: 'Hari istirahat full', items: null }
 };
 
 // Normalisasi: dukung format lama ['Chest',...] & format baru [{name, exercises}]
