@@ -6,8 +6,8 @@
 function renderNav() {
     const navList = AURA.els.navList;
     const pages = getPages();
-    // hapus item custom lama, sisakan tombol workout
-    navList.querySelectorAll('.nav-item[data-page]:not([data-page="workout"])').forEach(el => el.remove());
+    // hapus item custom lama, sisakan tombol workout & timer
+    navList.querySelectorAll('.nav-item[data-page]:not([data-page="workout"]):not([data-page="timer"])').forEach(el => el.remove());
     pages.forEach(p => {
         const btn = document.createElement('button');
         btn.className = 'nav-item' + (AURA.state.activePage === p.id ? ' active' : '');
@@ -17,6 +17,7 @@ function renderNav() {
         navList.appendChild(btn);
     });
     navList.querySelector('.nav-item[data-page="workout"]')?.classList.toggle('active', AURA.state.activePage === 'workout');
+    navList.querySelector('.nav-item[data-page="timer"]')?.classList.toggle('active', AURA.state.activePage === 'timer');
 }
 
 function currentDayOrToday() {
@@ -63,12 +64,20 @@ function switchPage(id) {
     renderNav();
     if (id === 'workout') {
         AURA.els.container.classList.remove('page-custom');
+        AURA.els.container.classList.remove('page-timer');
         AURA.els.pageTitle.textContent = 'Jadwal Workout';
         AURA.els.pageSub.textContent = 'Pilih hari, gas latihan, centang progres mingguanmu. Semua tersimpan otomatis di perangkat ini.';
         renderDay(currentDayOrToday());
+    } else if (id === 'timer') {
+        AURA.els.container.classList.remove('page-custom');
+        AURA.els.container.classList.add('page-timer');
+        AURA.els.pageTitle.textContent = '⏱️ Timer Istirahat';
+        AURA.els.pageSub.textContent = 'Atur ritme istirahat antar repetisi dan set. Pilih mode, mulai timer, dan tetap on-track walau pindah halaman.';
+        renderTimerPage();
     } else {
         const page = getPages().find(p => p.id === id);
         if (!page) { switchPage('workout'); return; }
+        AURA.els.container.classList.remove('page-timer');
         AURA.els.container.classList.add('page-custom');
         AURA.els.pageTitle.textContent = `${page.icon} ${page.title}`;
         AURA.els.pageSub.textContent = `Halaman “${page.title}” — ruang bebas buat rencana & catatan tambahanmu.`;

@@ -143,5 +143,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     renderDay(AURA.state.todayName);
 
+    initTimer();
     initPages();
 });

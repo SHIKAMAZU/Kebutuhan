@@ -35,6 +35,41 @@
   .checklist-wrap{padding:14px}
   .foot-note{text-align:center;padding:0 12px}
 }
+/* Mobile: navigasi jadi bottom bar biar gampang dijangkau satu tangan */
+@media (max-width:600px){
+  body{padding:14px 10px 92px}
+  .app-nav{
+    position:fixed;left:0;right:0;bottom:0;top:auto;z-index:9000;
+    width:100%;max-height:none;border-radius:0;
+    border-left:none;border-right:none;border-bottom:none;
+    padding:7px 10px calc(7px + env(safe-area-inset-bottom));
+    flex-wrap:nowrap;align-items:stretch;gap:8px;
+    box-shadow:0 -4px 14px rgba(46,42,36,.18);overflow:visible;
+  }
+  .nav-list{
+    flex:1;display:flex;flex-direction:row;flex-wrap:nowrap;gap:6px;
+    overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;
+  }
+  .nav-list::-webkit-scrollbar{display:none}
+  .nav-item{
+    width:auto;flex:1 0 68px;min-width:68px;min-height:54px;
+    flex-direction:column;gap:3px;justify-content:center;text-align:center;
+    padding:6px 6px;font-size:11px;line-height:1.1;border-radius:10px;
+  }
+  .nav-item .nav-ico{width:28px;height:28px;font-size:15px;background:transparent;border-color:transparent}
+  .nav-item.active .nav-ico{background:rgba(0,0,0,.18);border-color:rgba(0,0,0,.2)}
+  .nav-item .nav-txt{flex:0 0 auto;width:100%;font-size:10.5px;font-weight:700;text-align:center}
+  .nav-item .nav-actions{display:none !important}
+  .nav-add{
+    flex:0 0 62px;width:62px;min-height:54px;margin-top:0;padding:6px 4px;
+    flex-direction:column;gap:2px;justify-content:center;text-align:center;
+    border-radius:10px;
+  }
+  .nav-add-plus{width:28px;height:28px;font-size:18px;background:transparent}
+  .nav-add .nav-txt{flex:0 0 auto;font-size:0;line-height:1.1;width:100%;text-align:center}
+  .nav-add .nav-txt::after{content:'Baru';font-size:10.5px;font-weight:700}
+  .timer-toast{top:12px}
+}
 @media (prefers-reduced-motion:reduce){
   *{animation-duration:.01ms !important;transition-duration:.01ms !important}
 }
