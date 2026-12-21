@@ -144,5 +144,6 @@ document.addEventListener('DOMContentLoaded', () => {
     renderDay(AURA.state.todayName);
 
     initTimer();
+    initCalculator();
     initPages();
 });

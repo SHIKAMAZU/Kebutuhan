@@ -61,6 +61,7 @@ AURA.PAGES_KEY = 'auraPages_v1';
 AURA.PAGES_CONTENT_KEY = 'auraPagesContent_v1';
 AURA.ACTIVE_PAGE_KEY = 'auraActivePage_v1';
 AURA.TIMER_KEY = 'auraTimer_v1';
+AURA.CALC_HISTORY_KEY = 'auraCalcHistory_v1';
 
 // State runtime (dibentuk ulang tiap refresh, tidak disimpan)
 AURA.openDetails = new Set();

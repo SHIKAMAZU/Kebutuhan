@@ -1,5 +1,5 @@
 /* sw.js — network-first: selalu coba versi terbaru, cache cuma cadangan offline */
-const CACHE = 'aura-fit-v6';
+const CACHE = 'aura-fit-v7';
 const ASSETS = [
   './',
   './index.html',
@@ -14,6 +14,7 @@ const ASSETS = [
   './css/header.css',
   './css/workout.css',
   './css/timer.css',
+  './css/calculator.css',
   './css/sidebar.css',
   './css/components.css',
   './css/responsive.css',
@@ -22,6 +23,7 @@ const ASSETS = [
   './js/realtime.js',
   './js/workout.js',
   './js/timer.js',
+  './js/calculator.js',
   './js/pages.js',
   './js/main.js'
 ];
