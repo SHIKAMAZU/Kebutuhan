@@ -336,7 +336,6 @@ function saveItemMetaEntryField(dayName, itemIdx, entryIdx, field, value) {
 
 function addItemMetaEntry(dayName, itemIdx) {
     const list = getItemMetaList(dayName, itemIdx);
-    if (list.length >= 8) return list;
     list.push(blankMetaEntry());
     setItemMetaList(dayName, itemIdx, list);
     return list;
@@ -406,7 +405,6 @@ function saveExerciseMetaEntryField(dayName, catIdx, exIdx, entryIdx, field, val
 
 function addExerciseMetaEntry(dayName, catIdx, exIdx) {
     const list = getExerciseMetaList(dayName, catIdx, exIdx);
-    if (list.length >= 8) return list;
     list.push(blankMetaEntry());
     setExerciseMetaList(dayName, catIdx, exIdx, list);
     return list;
